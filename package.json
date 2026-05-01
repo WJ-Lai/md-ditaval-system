@@ -1,0 +1,18 @@
+{
+  "name": "md-ditaval-system",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "packages/core",
+    "packages/cli",
+    "packages/markdown-it"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces",
+    "test": "npm run test --workspaces",
+    "test:core": "npm run test --workspace=packages/core"
+  },
+  "devDependencies": {
+    "vitest": "^4.1.5"
+  }
+}

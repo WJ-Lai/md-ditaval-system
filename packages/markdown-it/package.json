@@ -1,0 +1,20 @@
+{
+  "name": "markdown-it-ditaval",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc"
+  },
+  "dependencies": {
+    "md-ditaval-core": "^0.1.0"
+  },
+  "peerDependencies": {
+    "markdown-it": ">=14.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "markdown-it": "^14.0.0",
+    "typescript": "^5.7.0"
+  }
+}

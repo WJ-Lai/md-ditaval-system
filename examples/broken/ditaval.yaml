@@ -1,0 +1,11 @@
+version: "1.0"
+tags:
+  hws:
+    label: "华为云国内版"
+    dimension: audience
+profiles:
+  hws-mainland:
+    description: "国内版"
+    include: [hws]
+    exclude: []
+default_profile: hws-mainland

@@ -1,0 +1,20 @@
+{
+  "name": "md-ditaval-cli",
+  "version": "0.1.0",
+  "type": "module",
+  "bin": {
+    "md-ditaval": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc"
+  },
+  "dependencies": {
+    "md-ditaval-core": "^0.1.0",
+    "commander": "^12.0.0",
+    "glob": "^10.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0"
+  }
+}

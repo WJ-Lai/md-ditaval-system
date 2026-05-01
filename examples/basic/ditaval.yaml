@@ -1,0 +1,60 @@
+version: "1.0"
+
+tags:
+  hws:
+    label: "华为云国内版"
+    description: "Mainland China Huawei Cloud documentation"
+    dimension: audience
+  hws_hk:
+    label: "华为云国际版"
+    description: "International Huawei Cloud documentation"
+    dimension: audience
+  hws_eu:
+    label: "华为云欧洲版"
+    description: "Europe region Huawei Cloud documentation"
+    dimension: audience
+  product_vpc:
+    label: "VPC产品"
+    dimension: product
+  admin:
+    label: "管理员"
+    dimension: role
+  developer:
+    label: "开发者"
+    dimension: role
+
+profiles:
+  hws-mainland:
+    description: "华为云国内版完整文档"
+    include: [hws, product_vpc]
+    exclude: [hws_hk, hws_eu]
+
+  hws-intl:
+    description: "华为云国际版完整文档"
+    include: [hws_hk, product_vpc]
+    exclude: [hws, hws_eu]
+
+  dev-vpc-mainland:
+    description: "开发者视角 - 国内VPC"
+    include: [hws, product_vpc, developer]
+    exclude: [hws_hk, hws_eu, admin]
+
+  review-all:
+    description: "审核模式 - 显示全部，高亮差异"
+    include: [hws, hws_hk, hws_eu]
+    exclude: []
+    flag: [hws_hk, hws_eu]
+
+default_profile: hws-mainland
+
+sync:
+  groups:
+    - name: audience-sync
+      description: "受众变体之间保持结构同步"
+      tags: [hws, hws_hk, hws_eu]
+      strategy: adaptive
+  adaptive:
+    propagate_structure: true
+    add_placeholder: true
+    placeholder_template: "[待补充 - {tag_label}]"
+    delete_strategy: mark_for_review
